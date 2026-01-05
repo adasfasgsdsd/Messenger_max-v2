@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Мессенджер</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <aside class="sidebar">
+        <div class="sidebar__top">
+          <div class="brand">Мессенджер</div>
+          <button class="icon-btn" id="addFriendBtn" type="button" aria-label="Добавить друга">+</button>
+        </div>
+
+        <div class="me">
+          <div class="me__row">
+            <div class="avatar" id="meAvatar">Я</div>
+            <div class="me__meta">
+              <div class="me__name" id="meName">Гость</div>
+              <div class="me__sub" id="meSub">Локальное демо</div>
+            </div>
+          </div>
+          <div class="me__actions">
+            <button class="btn" id="loginBtn" type="button">Войти</button>
+            <button class="btn" id="registerBtn" type="button">Регистрация</button>
+            <button class="btn" id="logoutBtn" type="button" hidden>Выйти</button>
+            <button class="btn" id="clearBtn" type="button">Сброс</button>
+          </div>
+        </div>
+
+        <div class="search">
+          <input class="input" id="searchInput" placeholder="Поиск чатов" autocomplete="off" />
+        </div>
+
+        <div class="chatlist" id="chatList" role="list"></div>
+      </aside>
+
+      <main class="main">
+        <header class="header" id="header">
+          <div class="header__left">
+            <div class="avatar avatar--sm" id="peerAvatar">?</div>
+            <div>
+              <div class="header__title" id="peerName">Выбери чат</div>
+              <div class="header__sub" id="peerSub">Сообщения синхронизируются между вкладками</div>
+            </div>
+          </div>
+          <div class="header__right">
+            <button class="btn" id="shareScreenBtn" type="button">Экран</button>
+            <button class="btn" id="stopShareBtn" type="button" hidden>Стоп</button>
+            <button class="btn" id="deleteChatBtn" type="button" disabled>Удалить чат</button>
+          </div>
+        </header>
+
+        <section class="screen" id="screen" hidden>
+          <div class="screen__bar">
+            <div class="screen__title" id="screenTitle">Демонстрация экрана</div>
+            <div class="screen__hint" id="screenHint">Выбери окно/экран в диалоге браузера</div>
+          </div>
+          <video class="screen__video" id="screenVideo" autoplay playsinline muted></video>
+        </section>
+
+        <section class="messages" id="messages" aria-live="polite"></section>
+
+        <footer class="composer">
+          <form class="composer__form" id="composerForm">
+            <input class="input composer__input" id="messageInput" placeholder="Напиши сообщение" autocomplete="off" disabled />
+            <button class="primary" id="sendBtn" type="submit" disabled>Отправить</button>
+          </form>
+        </footer>
+      </main>
+    </div>
+
+    <div class="modal" id="modal" hidden>
+      <div class="modal__backdrop" data-close="true"></div>
+      <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal__title" id="modalTitle">Диалог</div>
+        <div class="modal__body" id="modalBody"></div>
+        <div class="modal__actions" id="modalActions"></div>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
